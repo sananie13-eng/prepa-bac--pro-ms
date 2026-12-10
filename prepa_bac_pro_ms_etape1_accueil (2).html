@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prépa Bac Pro MS : une plateforme de préparation au Baccalauréat Professionnel Métiers de la Sécurité.">
+  <title>Prépa Bac Pro MS</title>
+  <style>
+    :root { --navy:#10243a; --navy2:#183956; --gold:#d7ad55; --cream:#f5f7fa; --ink:#1b2733; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:white; line-height:1.6; }
+    header { background:var(--navy); color:white; padding:16px 6%; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    .brand { font-size:1.15rem; font-weight:800; letter-spacing:.3px; }
+    .brand span { color:var(--gold); }
+    nav { display:flex; gap:18px; flex-wrap:wrap; }
+    nav a { color:white; text-decoration:none; font-size:.95rem; }
+    nav a:hover { color:var(--gold); }
+    .hero { background:linear-gradient(120deg,var(--navy),var(--navy2)); color:white; padding:70px 7% 76px; }
+    .hero-inner { max-width:900px; margin:auto; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; font-size:.8rem; font-weight:700; letter-spacing:2px; }
+    h1 { font-size:clamp(2rem,6vw,3.5rem); line-height:1.12; margin:14px 0; }
+    .hero p { max-width:650px; font-size:1.12rem; color:#e5edf4; }
+    .button { display:inline-block; margin-top:18px; padding:13px 22px; background:var(--gold); color:#172638; font-weight:700; text-decoration:none; border-radius:7px; }
+    main { max-width:1080px; margin:auto; padding:48px 6%; }
+    h2 { color:var(--navy); font-size:1.8rem; margin-top:0; }
+    .intro { max-width:760px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:26px; }
+    .card { border:1px solid #e2e8ef; border-radius:12px; padding:22px; background:white; box-shadow:0 5px 18px rgba(16,36,58,.05); }
+    .number { color:#a77b25; font-weight:800; font-size:.85rem; }
+    .card h3 { color:var(--navy); margin:8px 0; }
+    .notice { background:var(--cream); border-left:4px solid var(--gold); padding:18px 20px; border-radius:6px; margin-top:32px; }
+    footer { background:var(--navy); color:#dce5ed; text-align:center; padding:24px 6%; font-size:.9rem; }
+    @media(max-width:600px) { header { align-items:flex-start; } nav { gap:12px; } .hero { padding:54px 7%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">PRÉPA <span>BAC PRO MS</span></div>
+    <nav aria-label="Navigation principale">
+      <a href="#accueil">Accueil</a>
+      <a href="#programme">Programme</a>
+      <a href="#etapes">Les étapes</a>
+      <a href="#apropos">À propos</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="accueil">
+    <div class="hero-inner">
+      <div class="eyebrow">Métiers de la Sécurité</div>
+      <h1>Prépare-toi aujourd'hui.<br>Réussis demain.</h1>
+      <p>Une plateforme pour découvrir les métiers de la sécurité, apprendre les bases essentielles et progresser à ton rythme en vue du Bac Pro Métiers de la Sécurité.</p>
+      <a class="button" href="#etapes">Découvrir le parcours</a>
+    </div>
+  </section>
+
+  <main>
+    <section class="intro" id="apropos">
+      <h2>Bienvenue sur Prépa Bac Pro MS</h2>
+      <p>Cette plateforme accompagnera les futurs élèves du Baccalauréat Professionnel Métiers de la Sécurité grâce à des cours, des exercices et des évaluations accessibles en ligne.</p>
+    </section>
+
+    <section id="etapes" style="margin-top:48px">
+      <h2>Ton parcours en 3 étapes</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="number">ÉTAPE 01</div>
+          <h3>Faire le test de départ</h3>
+          <p>Évalue tes connaissances de départ. Ce test sert à identifier les notions à travailler.</p>
+        </article>
+        <article class="card">
+          <div class="number">ÉTAPE 02</div>
+          <h3>Apprendre et s'entraîner</h3>
+          <p>Avance dans les modules, consulte les leçons et réalise les exercices à ton rythme.</p>
+        </article>
+        <article class="card">
+          <div class="number">ÉTAPE 03</div>
+          <h3>Passer l'évaluation finale</h3>
+          <p>Vérifie les connaissances acquises et consulte ton résultat à la fin du parcours.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="programme" style="margin-top:48px">
+      <h2>Les thèmes au programme</h2>
+      <div class="cards">
+        <article class="card"><h3>Cadre juridique</h3><p>Découvrir les règles, les droits et les responsabilités.</p></article>
+        <article class="card"><h3>Prévention et sécurité</h3><p>Comprendre la prévention des risques et la sécurité incendie.</p></article>
+        <article class="card"><h3>Secourisme</h3><p>Découvrir les principes essentiels de l'assistance aux personnes.</p></article>
+        <article class="card"><h3>Communication</h3><p>Développer une communication professionnelle et adaptée.</p></article>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>À savoir :</strong> Prépa Bac Pro MS est un outil de préparation pédagogique. Il ne délivre pas le diplôme officiel du Bac Pro et ne garantit pas une admission dans un établissement.
+    </div>
+  </main>
+
+  <footer>© 2026 Prépa Bac Pro MS · Projet de plateforme pédagogique</footer>
+</body>
+</html>
