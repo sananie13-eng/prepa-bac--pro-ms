@@ -321,6 +321,73 @@ document.getElementById("quizDroits").addEventListener("submit", function(event)
   <p>Être professionnel, c'est agir avec responsabilité, respecter les règles et connaître les limites de sa mission.</p>
 </article>
 
+<article class="card">
+  <h3>📝 Quiz — Les responsabilités professionnelles</h3>
+
+  <form id="quizResponsabilites">
+    <p><strong>1. Que signifie être responsable professionnellement ?</strong></p>
+    <label><input type="radio" name="r1" value="a"> Agir sans réfléchir.</label><br>
+    <label><input type="radio" name="r1" value="b"> Accomplir ses missions avec sérieux et respecter les règles.</label><br>
+    <label><input type="radio" name="r1" value="c"> Ignorer les consignes.</label>
+
+    <p><strong>2. Que doit faire un professionnel face à une situation inhabituelle ?</strong></p>
+    <label><input type="radio" name="r2" value="a"> Improviser sans réfléchir.</label><br>
+    <label><input type="radio" name="r2" value="b"> Ne rien signaler.</label><br>
+    <label><input type="radio" name="r2" value="c"> Suivre les procédures et informer son responsable.</label>
+
+    <p><strong>3. Pourquoi respecter les limites de sa mission ?</strong></p>
+    <label><input type="radio" name="r3" value="a"> Pour agir dans le cadre de ses compétences.</label><br>
+    <label><input type="radio" name="r3" value="b"> Pour éviter toutes les responsabilités.</label>
+
+    <p><strong>4. Quel comportement est professionnel ?</strong></p>
+    <label><input type="radio" name="r4" value="a"> Favoriser certaines personnes.</label><br>
+    <label><input type="radio" name="r4" value="b"> Être sérieux, ponctuel et impartial.</label>
+
+    <p><strong>5. Que signifie répondre de ses actes ?</strong></p>
+    <label><input type="radio" name="r5" value="a"> Refuser toute responsabilité.</label><br>
+    <label><input type="radio" name="r5" value="b"> Comprendre les conséquences de ses décisions.</label>
+
+    <br>
+    <button type="submit">Vérifier mes réponses</button>
+  </form>
+
+  <p id="resultatResponsabilites"></p>
+</article>
+
+<script>
+document.getElementById("quizResponsabilites").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const reponses = {
+    r1: "b",
+    r2: "c",
+    r3: "a",
+    r4: "b",
+    r5: "b"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const pourcentage = score * 20;
+
+  document.getElementById("resultatResponsabilites").textContent =
+    "Ton résultat : " + score + "/5 (" + pourcentage + "%). " +
+    (pourcentage >= 70
+      ? "Bravo ! Tu as réussi cette activité."
+      : "Continue à apprendre et réessaie !");
+});
+</script>
+
 
   <section id="prevention" class="intro">
     <h2>🛡️ Prévention et sécurité</h2>
