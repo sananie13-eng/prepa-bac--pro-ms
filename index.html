@@ -53,6 +53,51 @@
     </div>
   </section>
 
+  <section id="quiz" style="margin-top:48px">
+  <h2>Teste tes connaissances</h2>
+  <p>Réponds à ces 5 questions pour découvrir ton niveau de départ.</p>
+
+  <form id="quizForm">
+    <div class="card">
+      <h3>1. Quel est le rôle principal des métiers de la sécurité ?</h3>
+      <label><input type="radio" name="q1" value="a"> Protéger les personnes et les biens</label><br>
+      <label><input type="radio" name="q1" value="b"> Gagner des compétitions</label><br>
+      <label><input type="radio" name="q1" value="c"> Vendre des produits</label>
+    </div>
+
+    <div class="card">
+      <h3>2. Que signifie la prévention ?</h3>
+      <label><input type="radio" name="q2" value="a"> Attendre qu'un problème arrive</label><br>
+      <label><input type="radio" name="q2" value="b"> Agir pour éviter les risques</label><br>
+      <label><input type="radio" name="q2" value="c"> Ignorer les dangers</label>
+    </div>
+
+    <div class="card">
+      <h3>3. Quelle qualité est importante dans les métiers de la sécurité ?</h3>
+      <label><input type="radio" name="q3" value="a"> L'impatience</label><br>
+      <label><input type="radio" name="q3" value="b"> Le manque d'écoute</label><br>
+      <label><input type="radio" name="q3" value="c"> Le sens des responsabilités</label>
+    </div>
+
+    <div class="card">
+      <h3>4. Que faut-il faire face à une situation d'urgence ?</h3>
+      <label><input type="radio" name="q4" value="a"> Garder son calme et alerter les secours</label><br>
+      <label><input type="radio" name="q4" value="b"> Partir sans prévenir personne</label><br>
+      <label><input type="radio" name="q4" value="c"> Filmer la situation</label>
+    </div>
+
+    <div class="card">
+      <h3>5. Le Bac Pro Métiers de la Sécurité permet-il automatiquement de devenir policier ou pompier ?</h3>
+      <label><input type="radio" name="q5" value="a"> Oui, automatiquement</label><br>
+      <label><input type="radio" name="q5" value="b"> Non, chaque métier a ses propres conditions de recrutement</label><br>
+      <label><input type="radio" name="q5" value="c"> Oui, sans aucune autre démarche</label>
+    </div>
+
+    <button type="submit" class="button">Voir mon résultat</button>
+  </form>
+
+  <div id="quizResult" class="card" style="display:none; margin-top:20px"></div>
+  </section>
   <main>
     <section class="intro" id="apropos">
       <h2>Bienvenue sur Prépa Bac Pro MS</h2>
@@ -216,6 +261,49 @@
     </div>
   </main>
 
-  <footer>© 2026 Prépa Bac Pro MS · Projet de plateforme pédagogique</footer>
+ 
+<footer>© 2026 Prépa Bac Pro MS · Projet de plateforme pédagogique</footer>
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const answers = {
+    q1: "a",
+    q2: "b",
+    q3: "c",
+    q4: "a",
+    q5: "b"
+  };
+
+  let score = 0;
+  let corrections = "";
+
+  for (let question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (selected && selected.value === answers[question]) {
+      score++;
+      corrections += "<p>✅ " + question.toUpperCase() + " : Bonne réponse !</p>";
+    } else {
+      corrections += "<p>❌ " + question.toUpperCase() +
+        " : La bonne réponse est " + answers[question].toUpperCase() + ".</p>";
+    }
+  }
+
+  const percentage = score * 20;
+  const result = document.getElementById("quizResult");
+
+  result.style.display = "block";
+  result.innerHTML =
+    "<h3>Ton résultat : " + score + "/5 (" + percentage + "%)</h3>" +
+    "<p>" +
+    (percentage >= 75
+      ? "Bravo ! Tu as de bonnes bases."
+      : "Continue à apprendre : tu peux recommencer le quiz autant de fois que tu veux.") +
+    "</p>" + corrections;
+});
+</script>
 </body>
 </html>
