@@ -123,6 +123,74 @@
   <h4>À retenir</h4>
   <p>Un professionnel de la sécurité doit toujours agir dans le respect de la loi et des droits des personnes.</p>
 </article>
+  
+<article class="card">
+  <h3>📝 Quiz — Comprendre le cadre juridique</h3>
+
+  <form id="quizJuridique">
+    <p><strong>1. Qu'est-ce que le cadre juridique ?</strong></p>
+    <label><input type="radio" name="q1" value="a"> Un ensemble de lois et de règles.</label><br>
+    <label><input type="radio" name="q1" value="b"> Une liste de métiers.</label><br>
+    <label><input type="radio" name="q1" value="c"> Un équipement de sécurité.</label>
+
+    <p><strong>2. Pourquoi connaître la loi ?</strong></p>
+    <label><input type="radio" name="q2" value="a"> Pour faire ce qu'on veut.</label><br>
+    <label><input type="radio" name="q2" value="b"> Pour respecter les droits et les limites de sa mission.</label><br>
+    <label><input type="radio" name="q2" value="c"> Pour éviter de communiquer.</label>
+
+    <p><strong>3. Quel comportement est professionnel ?</strong></p>
+    <label><input type="radio" name="q3" value="a"> Dépasser ses responsabilités.</label><br>
+    <label><input type="radio" name="q3" value="b"> Ignorer les règles.</label><br>
+    <label><input type="radio" name="q3" value="c"> Respecter la loi et la dignité des personnes.</label>
+
+    <p><strong>4. Un agent peut-il dépasser ses pouvoirs de sa propre initiative ?</strong></p>
+    <label><input type="radio" name="q4" value="a"> Oui, toujours.</label><br>
+    <label><input type="radio" name="q4" value="b"> Non, il doit respecter les limites de sa mission.</label>
+
+    <p><strong>5. Quel est un principe essentiel ?</strong></p>
+    <label><input type="radio" name="q5" value="a"> Le respect des droits de chacun.</label><br>
+    <label><input type="radio" name="q5" value="b"> Agir sans règles.</label>
+
+    <br>
+    <button type="submit">Vérifier mes réponses</button>
+  </form>
+
+  <p id="resultatJuridique"></p>
+</article>
+
+<script>
+document.getElementById("quizJuridique").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const reponses = {
+    q1: "a",
+    q2: "b",
+    q3: "c",
+    q4: "b",
+    q5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const pourcentage = score * 20;
+
+  document.getElementById("resultatJuridique").textContent =
+    "Ton résultat : " + score + "/5 (" + pourcentage + "%). " +
+    (pourcentage >= 70
+      ? "Bravo ! Tu as réussi cette activité."
+      : "Continue à apprendre et réessaie !");
+});
+</script>
+
 
 
   <section id="prevention" class="intro">
