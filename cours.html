@@ -414,6 +414,73 @@ document.getElementById("quizResponsabilites").addEventListener("submit", functi
     <p>La neutralité et l'impartialité sont essentielles pour exercer une mission de sécurité avec respect, justice et professionnalisme.</p>
   </article>
   </section>
+  <article class="card">
+  <h3>📝 Quiz — La neutralité et l'impartialité</h3>
+
+  <form id="quizNeutralite">
+    <p><strong>1. Que signifie la neutralité ?</strong></p>
+    <label><input type="radio" name="n1" value="a"> Agir selon ses préférences personnelles.</label><br>
+    <label><input type="radio" name="n1" value="b"> Ne pas laisser ses opinions influencer son travail.</label><br>
+    <label><input type="radio" name="n1" value="c"> Refuser toutes les missions.</label>
+
+    <p><strong>2. Que signifie l'impartialité ?</strong></p>
+    <label><input type="radio" name="n2" value="a"> Favoriser ses amis.</label><br>
+    <label><input type="radio" name="n2" value="b"> Traiter certaines personnes différemment.</label><br>
+    <label><input type="radio" name="n2" value="c"> Traiter chacun de manière juste et équitable.</label>
+
+    <p><strong>3. Pourquoi éviter la discrimination ?</strong></p>
+    <label><input type="radio" name="n3" value="a"> Pour respecter les droits de chacun.</label><br>
+    <label><input type="radio" name="n3" value="b"> Pour aller plus vite.</label>
+
+    <p><strong>4. Quel comportement est professionnel ?</strong></p>
+    <label><input type="radio" name="n4" value="a"> Juger une personne sur son apparence.</label><br>
+    <label><input type="radio" name="n4" value="b"> Appliquer les mêmes règles à tous.</label>
+
+    <p><strong>5. Que favorisent la neutralité et l'impartialité ?</strong></p>
+    <label><input type="radio" name="n5" value="a"> Les conflits.</label><br>
+    <label><input type="radio" name="n5" value="b"> Le favoritisme.</label><br>
+    <label><input type="radio" name="n5" value="c"> La confiance du public.</label>
+
+    <br>
+    <button type="submit">Vérifier mes réponses</button>
+  </form>
+
+  <p id="resultatNeutralite"></p>
+</article>
+
+<script>
+document.getElementById("quizNeutralite").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const reponses = {
+    n1: "b",
+    n2: "c",
+    n3: "a",
+    n4: "b",
+    n5: "c"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const pourcentage = score * 20;
+
+  document.getElementById("resultatNeutralite").textContent =
+    "Ton résultat : " + score + "/5 (" + pourcentage + "%). " +
+    (pourcentage >= 70
+      ? "Bravo ! Tu as réussi cette activité."
+      : "Continue à apprendre et réessaie !");
+});
+</script>
   <section class="intro">
   <h2>Leçon 5 : La prévention des risques</h2>
 
