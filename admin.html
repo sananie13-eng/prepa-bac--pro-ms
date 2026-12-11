@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Administrateur | Prépa Bac Pro MS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #172b43;
+}
+header {
+  background: #102a49;
+  color: white;
+  padding: 24px 6%;
+}
+header h1 { margin: 18px 0 8px; }
+header p { color: #e5eaf0; }
+select {
+  padding: 9px;
+  border-radius: 6px;
+  border: 1px solid #d5dce5;
+}
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+.welcome, .card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card h3 { color: #102a49; }
+.card p { line-height: 1.6; }
+.notice {
+  background: #fff8e8;
+  border-left: 4px solid #b38b36;
+  padding: 15px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #667085;
+}
+</style>
+</head>
+<body>
+
+<header>
+<select id="language" aria-label="Choose language" onchange="changeLanguage()">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+
+<h1 id="title">Espace Administrateur</h1>
+<p id="subtitle">Centre de gestion de la plateforme.</p>
+</header>
+
+<main>
+<section class="welcome">
+<h2 id="welcomeTitle">Bienvenue dans l'espace administrateur !</h2>
+<p id="welcomeText">Gérez les différents espaces et le contenu de Prépa Bac Pro MS.</p>
+</section>
+
+<p class="notice" id="notice">
+Attention : ce tableau de bord est une démonstration visuelle. Les actions réelles de gestion nécessitent un système sécurisé de comptes et une base de données.
+</p>
+
+<section class="cards">
+
+<article class="card">
+<h3 id="learners">👥 Gestion des apprenants</h3>
+<p id="learnersText">Gérer les comptes des apprenants et consulter leur parcours.</p>
+</article>
+
+<article class="card">
+<h3 id="teachers">👨‍🏫 Gestion des enseignants</h3>
+<p id="teachersText">Gérer les accès des enseignants et leurs autorisations.</p>
+</article>
+
+<article class="card">
+<h3 id="courses">📚 Gestion des cours</h3>
+<p id="coursesText">Organiser les matières, les leçons et les ressources pédagogiques.</p>
+</article>
+
+<article class="card">
+<h3 id="approval">🔐 Validation des contenus</h3>
+<p id="approvalText">Examiner les leçons et exercices proposés avant leur publication.</p>
+</article>
+
+<article class="card">
+<h3 id="quizzes">📝 Gestion des quiz</h3>
+<p id="quizzesText">Organiser les questionnaires et les évaluations pédagogiques.</p>
+</article>
+
+<article class="card">
+<h3 id="settings">⚙️ Paramètres de la plateforme</h3>
+<p id="settingsText">Gérer les paramètres généraux et les espaces de la plateforme.</p>
+</article>
+
+</section>
+</main>
+
+<footer>
+Prépa Bac Pro MS — Prépare-toi aujourd'hui. Réussis demain.
+</footer>
+
+<script>
+const translations = {
+fr: {
+title:"Espace Administrateur",
+subtitle:"Centre de gestion de la plateforme.",
+welcomeTitle:"Bienvenue dans l'espace administrateur !",
+welcomeText:"Gérez les différents espaces et le contenu de Prépa Bac Pro MS.",
+notice:"Attention : ce tableau de bord est une démonstration visuelle. Les actions réelles de gestion nécessitent un système sécurisé de comptes et une base de données.",
+learners:"👥 Gestion des apprenants",
+learnersText:"Gérer les comptes des apprenants et consulter leur parcours.",
+teachers:"👨‍🏫 Gestion des enseignants",
+teachersText:"Gérer les accès des enseignants et leurs autorisations.",
+courses:"📚 Gestion des cours",
+coursesText:"Organiser les matières, les leçons et les ressources pédagogiques.",
+approval:"🔐 Validation des contenus",
+approvalText:"Examiner les leçons et exercices proposés avant leur publication.",
+quizzes:"📝 Gestion des quiz",
+quizzesText:"Organiser les questionnaires et les évaluations pédagogiques.",
+settings:"⚙️ Paramètres de la plateforme",
+settingsText:"Gérer les paramètres généraux et les espaces de la plateforme."
+},
+en: {
+title:"Administrator Space",
+subtitle:"Platform management centre.",
+welcomeTitle:"Welcome to the Administrator Space!",
+welcomeText:"Manage the different areas and content of Prépa Bac Pro MS.",
+notice:"Please note: this dashboard is a visual demonstration. Real management actions require a secure account system and database.",
+learners:"👥 Learner Management",
+learnersText:"Manage learner accounts and view their learning journeys.",
+teachers:"👨‍🏫 Teacher Management",
+teachersText:"Manage teacher access and permissions.",
+courses:"📚 Course Management",
+coursesText:"Organise subjects, lessons and learning resources.",
+approval:"🔐 Content Approval",
+approvalText:"Review proposed lessons and exercises before publication.",
+quizzes:"📝 Quiz Management",
+quizzesText:"Organise quizzes and learning assessments.",
+settings:"⚙️ Platform Settings",
+settingsText:"Manage general settings and platform areas."
+},
+es: {
+title:"Espacio de Administración",
+subtitle:"Centro de gestión de la plataforma.",
+welcomeTitle:"¡Bienvenido/a al espacio de administración!",
+welcomeText:"Gestiona las diferentes áreas y los contenidos de Prépa Bac Pro MS.",
+notice:"Atención: este panel es una demostración visual. Las funciones reales requieren un sistema seguro de cuentas y una base de datos.",
+learners:"👥 Gestión del alumnado",
+learnersText:"Gestiona las cuentas y consulta el recorrido formativo.",
+teachers:"👨‍🏫 Gestión del profesorado",
+teachersText:"Gestiona los accesos y permisos del profesorado.",
+courses:"📚 Gestión de cursos",
+coursesText:"Organiza las asignaturas, lecciones y recursos educativos.",
+approval:"🔐 Validación de contenidos",
+approvalText:"Revisa las lecciones y ejercicios propuestos antes de publicarlos.",
+quizzes:"📝 Gestión de cuestionarios",
+quizzesText:"Organiza los cuestionarios y las evaluaciones.",
+settings:"⚙️ Configuración de la plataforma",
+settingsText:"Gestiona los ajustes generales y las áreas de la plataforma."
+}
+};
+
+function changeLanguage() {
+  const language = document.getElementById("language").value;
+  const words = translations[language];
+  Object.keys(words).forEach(key => {
+    document.getElementById(key).textContent = words[key];
+  });
+  document.documentElement.lang = language;
+}
+</script>
+
+</body>
+</html>
