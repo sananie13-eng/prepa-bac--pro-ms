@@ -706,6 +706,69 @@ function verifierQuizSecourisme() {
 
   <p><strong>À retenir :</strong> bien communiquer, c'est savoir parler, écouter et transmettre les bonnes informations avec respect.</p>
 </section>
+<div class="card">
+  <h3>Quiz – La communication professionnelle</h3>
+
+  <form id="quizCommunication">
+    <p><strong>1. Pourquoi la communication est-elle importante ?</strong></p>
+    <label><input type="radio" name="c1" value="a"> Pour éviter le travail en équipe.</label><br>
+    <label><input type="radio" name="c1" value="b"> Pour transmettre des informations clairement.</label><br>
+    <label><input type="radio" name="c1" value="c"> Pour imposer ses opinions.</label>
+
+    <p><strong>2. Comment faut-il s'adresser aux autres ?</strong></p>
+    <label><input type="radio" name="c2" value="a"> Avec respect et politesse.</label><br>
+    <label><input type="radio" name="c2" value="b"> Avec des insultes.</label><br>
+    <label><input type="radio" name="c2" value="c"> Avec des provocations.</label>
+
+    <p><strong>3. Que signifie savoir écouter ?</strong></p>
+    <label><input type="radio" name="c3" value="a"> Interrompre constamment.</label><br>
+    <label><input type="radio" name="c3" value="b"> Ignorer les autres.</label><br>
+    <label><input type="radio" name="c3" value="c"> Écouter attentivement sans interrompre inutilement.</label>
+
+    <p><strong>4. Comment gérer un désaccord ?</strong></p>
+    <label><input type="radio" name="c4" value="a"> Crier plus fort.</label><br>
+    <label><input type="radio" name="c4" value="b"> Garder son calme et dialoguer.</label><br>
+    <label><input type="radio" name="c4" value="c"> Provoquer un conflit.</label>
+
+    <p><strong>5. Quelle qualité est essentielle dans la communication professionnelle ?</strong></p>
+    <label><input type="radio" name="c5" value="a"> Le respect.</label><br>
+    <label><input type="radio" name="c5" value="b"> L'agressivité.</label><br>
+    <label><input type="radio" name="c5" value="c"> L'impatience.</label>
+
+    <br>
+    <button type="button" onclick="verifierQuizCommunication()">Valider mes réponses</button>
+  </form>
+
+  <p id="resultatCommunication"></p>
+</div>
+
+<script>
+function verifierQuizCommunication() {
+  const reponses = {
+    c1: "b",
+    c2: "a",
+    c3: "c",
+    c4: "b",
+    c5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatCommunication").textContent =
+    "Votre résultat : " + score + "/5";
+}
+</script>
+
 
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
