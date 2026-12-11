@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Espace Formation | Prépa Bac Pro MS</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #172b43;
+    }
+
+    header {
+      background: #102a49;
+      color: white;
+      padding: 24px 6%;
+    }
+
+    header h1 { margin: 12px 0 5px; }
+    header p { color: #e5eaf0; }
+
+    select {
+      padding: 9px;
+      border-radius: 6px;
+      border: 1px solid #d5dce5;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .welcome, .card {
+      background: white;
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px #0000000c;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .card h3 { color: #102a49; }
+
+    .card a {
+      color: #987321;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .gold { color: #b38b36; }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #667085;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <select id="language" aria-label="Choose language" onchange="changeLanguage()">
+    <option value="fr">🇫🇷 Français</option>
+    <option value="en">🇬🇧 English</option>
+    <option value="es">🇪🇸 Español</option>
+  </select>
+
+  <h1 id="title">Mon Espace Formation</h1>
+  <p id="subtitle">Bienvenue dans ton parcours de formation.</p>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2 id="welcomeTitle">Bienvenue !</h2>
+    <p id="welcomeText">Retrouve ici tes cours, tes quiz et ta progression.</p>
+  </section>
+
+  <section class="cards">
+    <article class="card">
+      <h3 id="courses">📚 Mes cours</h3>
+      <p id="coursesText">Découvre les leçons et les matières.</p>
+      <a href="index.html#programme" id="coursesLink">Voir les cours</a>
+    </article>
+
+    <article class="card">
+      <h3 id="quizzes">📝 Mes quiz</h3>
+      <p id="quizzesText">Teste tes connaissances et recommence si nécessaire.</p>
+      <a href="index.html#quiz" id="quizzesLink">Faire un quiz</a>
+    </article>
+
+    <article class="card">
+      <h3 id="progress">📊 Ma progression</h3>
+      <p id="progressText">Suis ton parcours de formation.</p>
+    </article>
+
+    <article class="card">
+      <h3 id="results">🏆 Mes résultats</h3>
+      <p id="resultsText">Retrouve tes résultats et tes réussites.</p>
+    </article>
+
+    <article class="card">
+      <h3 id="certificate">🎓 Mon certificat</h3>
+      <p id="certificateText">Ton certificat sera disponible après avoir terminé le parcours.</p>
+    </article>
+  </section>
+</main>
+
+<footer>
+  Prépa Bac Pro MS — Prépare-toi aujourd'hui. Réussis demain.
+</footer>
+
+<script>
+const translations = {
+  fr: {
+    title:"Mon Espace Formation",
+    subtitle:"Bienvenue dans ton parcours de formation.",
+    welcomeTitle:"Bienvenue !",
+    welcomeText:"Retrouve ici tes cours, tes quiz et ta progression.",
+    courses:"📚 Mes cours",
+    coursesText:"Découvre les leçons et les matières.",
+    coursesLink:"Voir les cours",
+    quizzes:"📝 Mes quiz",
+    quizzesText:"Teste tes connaissances et recommence si nécessaire.",
+    quizzesLink:"Faire un quiz",
+    progress:"📊 Ma progression",
+    progressText:"Suis ton parcours de formation.",
+    results:"🏆 Mes résultats",
+    resultsText:"Retrouve tes résultats et tes réussites.",
+    certificate:"🎓 Mon certificat",
+    certificateText:"Ton certificat sera disponible après avoir terminé le parcours."
+  },
+  en: {
+    title:"My Learning Space",
+    subtitle:"Welcome to your learning journey.",
+    welcomeTitle:"Welcome!",
+    welcomeText:"Find your lessons, quizzes and progress here.",
+    courses:"📚 My Courses",
+    coursesText:"Discover your lessons and subjects.",
+    coursesLink:"View courses",
+    quizzes:"📝 My Quizzes",
+    quizzesText:"Test your knowledge and try again whenever needed.",
+    quizzesLink:"Take a quiz",
+    progress:"📊 My Progress",
+    progressText:"Follow your learning journey.",
+    results:"🏆 My Results",
+    resultsText:"Find your scores and achievements.",
+    certificate:"🎓 My Certificate",
+    certificateText:"Your certificate will be available after completing the programme."
+  },
+  es: {
+    title:"Mi Espacio de Formación",
+    subtitle:"Te damos la bienvenida a tu formación.",
+    welcomeTitle:"¡Bienvenido/a!",
+    welcomeText:"Aquí encontrarás tus cursos, cuestionarios y progreso.",
+    courses:"📚 Mis Cursos",
+    coursesText:"Descubre tus lecciones y asignaturas.",
+    coursesLink:"Ver cursos",
+    quizzes:"📝 Mis Cuestionarios",
+    quizzesText:"Pon a prueba tus conocimientos y vuelve a intentarlo.",
+    quizzesLink:"Hacer un cuestionario",
+    progress:"📊 Mi Progreso",
+    progressText:"Sigue tu recorrido de formación.",
+    results:"🏆 Mis Resultados",
+    resultsText:"Consulta tus resultados y logros.",
+    certificate:"🎓 Mi Certificado",
+    certificateText:"Tu certificado estará disponible al terminar el programa."
+  }
+};
+
+function changeLanguage() {
+  const language = document.getElementById("language").value;
+  const words = translations[language];
+
+  Object.keys(words).forEach(key => {
+    document.getElementById(key).textContent = words[key];
+  });
+
+  document.documentElement.lang = language;
+}
+</script>
+
+</body>
+</html>
