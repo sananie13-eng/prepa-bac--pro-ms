@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espace Enseignant | Prépa Bac Pro MS</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6fa;
+  color: #172b43;
+}
+header {
+  background: #102a49;
+  color: white;
+  padding: 24px 6%;
+}
+header h1 { margin: 18px 0 8px; }
+header p { color: #e5eaf0; }
+select {
+  padding: 9px;
+  border-radius: 6px;
+  border: 1px solid #d5dce5;
+}
+main {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+.welcome, .card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 12px #0000000c;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.card h3 { color: #102a49; }
+.card p { line-height: 1.6; }
+.notice {
+  background: #fff8e8;
+  border-left: 4px solid #b38b36;
+  padding: 15px;
+  border-radius: 6px;
+}
+a { color: #987321; font-weight: bold; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #667085;
+}
+</style>
+</head>
+<body>
+
+<header>
+<select id="language" aria-label="Choose language" onchange="changeLanguage()">
+<option value="fr">🇫🇷 Français</option>
+<option value="en">🇬🇧 English</option>
+<option value="es">🇪🇸 Español</option>
+</select>
+
+<h1 id="title">Espace Enseignant</h1>
+<p id="subtitle">Bienvenue dans votre espace de suivi pédagogique.</p>
+</header>
+
+<main>
+<section class="welcome">
+<h2 id="welcomeTitle">Bienvenue !</h2>
+<p id="welcomeText">Retrouvez ici les outils de suivi et d'accompagnement des apprenants.</p>
+</section>
+
+<p class="notice" id="notice">
+Les données présentées sont une démonstration. Le suivi réel sera disponible après la mise en place des comptes et de la base de données.
+</p>
+
+<section class="cards">
+
+<article class="card">
+<h3 id="learners">👥 Suivi des apprenants</h3>
+<p id="learnersText">Consultez la progression des apprenants et leur parcours de formation.</p>
+</article>
+
+<article class="card">
+<h3 id="results">📊 Résultats des quiz</h3>
+<p id="resultsText">Suivez les résultats et les compétences travaillées.</p>
+<a href="index.html#quiz" id="resultsLink">Voir le quiz de démonstration</a>
+</article>
+
+<article class="card">
+<h3 id="lessons">📚 Ajouter une leçon</h3>
+<p id="lessonsText">Proposez une nouvelle leçon pour enrichir le programme.</p>
+<p id="optional">Contribution facultative.</p>
+</article>
+
+<article class="card">
+<h3 id="exercises">📝 Ajouter un exercice</h3>
+<p id="exercisesText">Proposez des exercices et des activités pédagogiques.</p>
+<p id="optional2">Contribution facultative.</p>
+</article>
+
+<article class="card">
+<h3 id="approval">🔐 Validation des contenus</h3>
+<p id="approvalText">Les nouveaux contenus proposés doivent être validés par l'administrateur avant publication.</p>
+</article>
+
+<article class="card">
+<h3 id="resources">🎓 Ressources pédagogiques</h3>
+<p id="resourcesText">Accédez aux cours et aux ressources déjà disponibles sur la plateforme.</p>
+<a href="index.html#programme" id="resourcesLink">Voir le programme</a>
+</article>
+
+</section>
+</main>
+
+<footer>
+Prépa Bac Pro MS — Prépare-toi aujourd'hui. Réussis demain.
+</footer>
+
+<script>
+const translations = {
+fr: {
+title:"Espace Enseignant",
+subtitle:"Bienvenue dans votre espace de suivi pédagogique.",
+welcomeTitle:"Bienvenue !",
+welcomeText:"Retrouvez ici les outils de suivi et d'accompagnement des apprenants.",
+notice:"Les données présentées sont une démonstration. Le suivi réel sera disponible après la mise en place des comptes et de la base de données.",
+learners:"👥 Suivi des apprenants",
+learnersText:"Consultez la progression des apprenants et leur parcours de formation.",
+results:"📊 Résultats des quiz",
+resultsText:"Suivez les résultats et les compétences travaillées.",
+resultsLink:"Voir le quiz de démonstration",
+lessons:"📚 Ajouter une leçon",
+lessonsText:"Proposez une nouvelle leçon pour enrichir le programme.",
+optional:"Contribution facultative.",
+exercises:"📝 Ajouter un exercice",
+exercisesText:"Proposez des exercices et des activités pédagogiques.",
+optional2:"Contribution facultative.",
+approval:"🔐 Validation des contenus",
+approvalText:"Les nouveaux contenus proposés doivent être validés par l'administrateur avant publication.",
+resources:"🎓 Ressources pédagogiques",
+resourcesText:"Accédez aux cours et aux ressources déjà disponibles sur la plateforme.",
+resourcesLink:"Voir le programme"
+},
+en: {
+title:"Teacher Space",
+subtitle:"Welcome to your teaching dashboard.",
+welcomeTitle:"Welcome!",
+welcomeText:"Find tools to support learners and follow their learning journey.",
+notice:"The information shown is a demonstration. Real tracking will be available after accounts and the database are set up.",
+learners:"👥 Learner Progress",
+learnersText:"Follow learners' progress and training journeys.",
+results:"📊 Quiz Results",
+resultsText:"Follow results and the skills being developed.",
+resultsLink:"View demonstration quiz",
+lessons:"📚 Add a Lesson",
+lessonsText:"Suggest a new lesson to enrich the programme.",
+optional:"Optional contribution.",
+exercises:"📝 Add an Exercise",
+exercisesText:"Suggest exercises and learning activities.",
+optional2:"Optional contribution.",
+approval:"🔐 Content Approval",
+approvalText:"New content must be approved by the administrator before publication.",
+resources:"🎓 Learning Resources",
+resourcesText:"Access the courses and resources already available on the platform.",
+resourcesLink:"View programme"
+},
+es: {
+title:"Espacio Docente",
+subtitle:"Bienvenido/a a tu espacio de seguimiento educativo.",
+welcomeTitle:"¡Bienvenido/a!",
+welcomeText:"Encuentra aquí herramientas para acompañar y seguir el aprendizaje.",
+notice:"La información mostrada es una demostración. El seguimiento real estará disponible cuando se configuren las cuentas y la base de datos.",
+learners:"👥 Seguimiento del alumnado",
+learnersText:"Consulta el progreso y el recorrido formativo de los participantes.",
+results:"📊 Resultados de los cuestionarios",
+resultsText:"Consulta los resultados y las competencias trabajadas.",
+resultsLink:"Ver cuestionario de demostración",
+lessons:"📚 Añadir una lección",
+lessonsText:"Propón una nueva lección para enriquecer el programa.",
+optional:"Contribución opcional.",
+exercises:"📝 Añadir un ejercicio",
+exercisesText:"Propón ejercicios y actividades educativas.",
+optional2:"Contribución opcional.",
+approval:"🔐 Validación de contenidos",
+approvalText:"El administrador debe aprobar los nuevos contenidos antes de publicarlos.",
+resources:"🎓 Recursos educativos",
+resourcesText:"Accede a los cursos y recursos disponibles en la plataforma.",
+resourcesLink:"Ver programa"
+}
+};
+
+function changeLanguage() {
+  const language = document.getElementById("language").value;
+  const words = translations[language];
+  Object.keys(words).forEach(key => {
+    document.getElementById(key).textContent = words[key];
+  });
+  document.documentElement.lang = language;
+}
+</script>
+
+</body>
+</html>
