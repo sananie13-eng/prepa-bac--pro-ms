@@ -506,6 +506,73 @@ document.getElementById("quizNeutralite").addEventListener("submit", function(ev
     <p>Prévenir les risques, c'est agir à l'avance pour protéger les personnes et les biens.</p>
   </article>
   </section>
+  <article class="card">
+  <h3>📝 Quiz — La prévention des risques</h3>
+
+  <form id="quizPrevention">
+    <p><strong>1. Quel est l'objectif de la prévention ?</strong></p>
+    <label><input type="radio" name="p1" value="a"> Attendre qu'un accident arrive.</label><br>
+    <label><input type="radio" name="p1" value="b"> Anticiper les dangers pour éviter les accidents.</label><br>
+    <label><input type="radio" name="p1" value="c"> Ignorer les risques.</label>
+
+    <p><strong>2. Que doit faire un professionnel face à un danger ?</strong></p>
+    <label><input type="radio" name="p2" value="a"> Le signaler selon les procédures.</label><br>
+    <label><input type="radio" name="p2" value="b"> Ne rien faire.</label><br>
+    <label><input type="radio" name="p2" value="c"> Le cacher.</label>
+
+    <p><strong>3. Pourquoi observer son environnement ?</strong></p>
+    <label><input type="radio" name="p3" value="a"> Pour perdre du temps.</label><br>
+    <label><input type="radio" name="p3" value="b"> Pour éviter de travailler.</label><br>
+    <label><input type="radio" name="p3" value="c"> Pour repérer les situations dangereuses.</label>
+
+    <p><strong>4. Quelle action contribue à la prévention ?</strong></p>
+    <label><input type="radio" name="p4" value="a"> Ignorer les consignes.</label><br>
+    <label><input type="radio" name="p4" value="b"> Respecter les consignes de sécurité.</label>
+
+    <p><strong>5. Que permet la prévention ?</strong></p>
+    <label><input type="radio" name="p5" value="a"> Protéger les personnes et les biens.</label><br>
+    <label><input type="radio" name="p5" value="b"> Augmenter les dangers.</label>
+
+    <br>
+    <button type="submit">Vérifier mes réponses</button>
+  </form>
+
+  <p id="resultatPrevention"></p>
+</article>
+
+<script>
+document.getElementById("quizPrevention").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const reponses = {
+    p1: "b",
+    p2: "a",
+    p3: "c",
+    p4: "b",
+    p5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const pourcentage = score * 20;
+
+  document.getElementById("resultatPrevention").textContent =
+    "Ton résultat : " + score + "/5 (" + pourcentage + "%). " +
+    (pourcentage >= 70
+      ? "Bravo ! Tu as réussi cette activité."
+      : "Continue à apprendre et réessaie !");
+});
+</script>
   <section id="prevention" class="intro">
     <h2>🛡️ Prévention et sécurité</h2>
     <p>La prévention consiste à repérer les risques et à mettre en place des mesures pour protéger les personnes et les biens.</p>
