@@ -221,6 +221,74 @@ document.getElementById("quizJuridique").addEventListener("submit", function(eve
   <p>Les droits des personnes et les devoirs professionnels sont essentiels pour exercer un métier de la sécurité avec responsabilité.</p>
 </article>
 
+<article class="card">
+  <h3>📝 Quiz — Les droits et les devoirs</h3>
+
+  <form id="quizDroits">
+    <p><strong>1. Comment doit-on traiter chaque personne ?</strong></p>
+    <label><input type="radio" name="d1" value="a"> Avec respect et dignité.</label><br>
+    <label><input type="radio" name="d1" value="b"> Selon ses préférences personnelles.</label><br>
+    <label><input type="radio" name="d1" value="c"> Sans écouter ses besoins.</label>
+
+    <p><strong>2. Quel est un droit fondamental ?</strong></p>
+    <label><input type="radio" name="d2" value="a"> Ignorer les règles.</label><br>
+    <label><input type="radio" name="d2" value="b"> Le respect de la vie privée.</label><br>
+    <label><input type="radio" name="d2" value="c"> Dépasser ses responsabilités.</label>
+
+    <p><strong>3. Que doit respecter un professionnel ?</strong></p>
+    <label><input type="radio" name="d3" value="a"> Uniquement ses opinions.</label><br>
+    <label><input type="radio" name="d3" value="b"> Aucune règle.</label><br>
+    <label><input type="radio" name="d3" value="c"> Les lois et les limites de sa mission.</label>
+
+    <p><strong>4. Que signifie la discrétion professionnelle ?</strong></p>
+    <label><input type="radio" name="d4" value="a"> Partager toutes les informations.</label><br>
+    <label><input type="radio" name="d4" value="b"> Respecter la confidentialité des informations.</label>
+
+    <p><strong>5. Que signifie l'égalité de traitement ?</strong></p>
+    <label><input type="radio" name="d5" value="a"> Traiter les personnes sans discrimination.</label><br>
+    <label><input type="radio" name="d5" value="b"> Favoriser certaines personnes.</label>
+
+    <br>
+    <button type="submit">Vérifier mes réponses</button>
+  </form>
+
+  <p id="resultatDroits"></p>
+</article>
+
+<script>
+document.getElementById("quizDroits").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const reponses = {
+    d1: "a",
+    d2: "b",
+    d3: "c",
+    d4: "b",
+    d5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const pourcentage = score * 20;
+
+  document.getElementById("resultatDroits").textContent =
+    "Ton résultat : " + score + "/5 (" + pourcentage + "%). " +
+    (pourcentage >= 70
+      ? "Bravo ! Tu as réussi cette activité."
+      : "Continue à apprendre et réessaie !");
+});
+</script>
+
 
   <section id="prevention" class="intro">
     <h2>🛡️ Prévention et sécurité</h2>
