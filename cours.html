@@ -609,6 +609,69 @@ document.getElementById("quizPrevention").addEventListener("submit", function(ev
 
   <p><strong>À retenir :</strong> protéger sans se mettre en danger, alerter rapidement et suivre les instructions des services de secours.</p>
 </section>
+<div class="card">
+  <h3>Quiz – Les bases du secourisme</h3>
+
+  <form id="quizSecourisme">
+    <p><strong>1. Quel est le rôle du secourisme ?</strong></p>
+    <label><input type="radio" name="s1" value="a"> Porter assistance à une personne en difficulté.</label><br>
+    <label><input type="radio" name="s1" value="b"> Remplacer les professionnels de santé.</label><br>
+    <label><input type="radio" name="s1" value="c"> Ignorer les situations d'urgence.</label>
+
+    <p><strong>2. Que faut-il faire face à une urgence ?</strong></p>
+    <label><input type="radio" name="s2" value="a"> Paniquer.</label><br>
+    <label><input type="radio" name="s2" value="b"> Rester calme et observer la situation.</label><br>
+    <label><input type="radio" name="s2" value="c"> Quitter les lieux sans prévenir.</label>
+
+    <p><strong>3. Quelle information faut-il donner aux secours ?</strong></p>
+    <label><input type="radio" name="s3" value="a"> Son film préféré.</label><br>
+    <label><input type="radio" name="s3" value="b"> Une information sans rapport.</label><br>
+    <label><input type="radio" name="s3" value="c"> Le lieu exact de l'événement.</label>
+
+    <p><strong>4. Que faut-il éviter ?</strong></p>
+    <label><input type="radio" name="s4" value="a"> Demander de l'aide.</label><br>
+    <label><input type="radio" name="s4" value="b"> Se mettre en danger ou effectuer un geste non maîtrisé.</label><br>
+    <label><input type="radio" name="s4" value="c"> Suivre les consignes des secours.</label>
+
+    <p><strong>5. Pourquoi apprendre le secourisme ?</strong></p>
+    <label><input type="radio" name="s5" value="a"> Pour mieux réagir face à une urgence.</label><br>
+    <label><input type="radio" name="s5" value="b"> Pour éviter d'appeler les secours.</label><br>
+    <label><input type="radio" name="s5" value="c"> Pour remplacer les professionnels.</label>
+
+    <br>
+    <button type="button" onclick="verifierQuizSecourisme()">Valider mes réponses</button>
+  </form>
+
+  <p id="resultatSecourisme"></p>
+</div>
+
+<script>
+function verifierQuizSecourisme() {
+  const reponses = {
+    s1: "a",
+    s2: "b",
+    s3: "c",
+    s4: "b",
+    s5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatSecourisme").textContent =
+    "Votre résultat : " + score + "/5";
+}
+</script>
+
 
   <section id="secourisme" class="intro">
     <h2>🚑 Secourisme</h2>
