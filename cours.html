@@ -1355,6 +1355,71 @@ function corrigerQuiz13() {
 </section>
 
 
+<section class="intro">
+  <h2>Quiz – Leçon 14 : La sécurité incendie</h2>
+
+  <p><strong>Question 1 :</strong> Quel est l'objectif principal de la prévention incendie ?</p>
+  <label><input type="radio" name="q14_1" value="a"> Décorer les bâtiments</label><br>
+  <label><input type="radio" name="q14_1" value="b"> Réduire les risques d'incendie et protéger les personnes</label><br>
+  <label><input type="radio" name="q14_1" value="c"> Éviter les exercices de sécurité</label>
+
+  <p><strong>Question 2 :</strong> Que faut-il faire si une sortie de secours est encombrée ?</p>
+  <label><input type="radio" name="q14_2" value="a"> Signaler le problème au responsable</label><br>
+  <label><input type="radio" name="q14_2" value="b"> Ignorer le problème</label><br>
+  <label><input type="radio" name="q14_2" value="c"> Bloquer une autre sortie</label>
+
+  <p><strong>Question 3 :</strong> Quel équipement permet de détecter un départ de feu ?</p>
+  <label><input type="radio" name="q14_3" value="a"> Un panneau d'affichage</label><br>
+  <label><input type="radio" name="q14_3" value="b"> Une caméra classique</label><br>
+  <label><input type="radio" name="q14_3" value="c"> Un détecteur de fumée</label>
+
+  <p><strong>Question 4 :</strong> Quelle est la priorité face à un incendie ?</p>
+  <label><input type="radio" name="q14_4" value="a"> Sauver les objets</label><br>
+  <label><input type="radio" name="q14_4" value="b"> Protéger les personnes</label><br>
+  <label><input type="radio" name="q14_4" value="c"> Continuer son activité</label>
+
+  <p><strong>Question 5 :</strong> Pourquoi participer aux exercices d'évacuation ?</p>
+  <label><input type="radio" name="q14_5" value="a"> Pour connaître les procédures et savoir réagir</label><br>
+  <label><input type="radio" name="q14_5" value="b"> Pour remplacer les professionnels</label><br>
+  <label><input type="radio" name="q14_5" value="c"> Pour éviter les consignes</label>
+
+  <button type="button" onclick="corrigerQuiz14()">Valider mes réponses</button>
+  <p id="resultatQuiz14"></p>
+</section>
+
+<script>
+function corrigerQuiz14() {
+  const reponses = {
+    q14_1: "b",
+    q14_2: "a",
+    q14_3: "c",
+    q14_4: "b",
+    q14_5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const resultat = document.getElementById("resultatQuiz14");
+  resultat.innerHTML = "Votre résultat : " + score + "/5";
+
+  if (score >= 4) {
+    resultat.innerHTML += "<br>Bravo ! Très bon travail.";
+  } else {
+    resultat.innerHTML += "<br>Continuez à réviser pour progresser.";
+  }
+}
+</script>
+
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
     <p>Une bonne communication repose sur l'écoute, le respect, la clarté et la maîtrise de soi.</p>
