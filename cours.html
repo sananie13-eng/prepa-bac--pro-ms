@@ -1257,6 +1257,73 @@ function corrigerQuiz12() {
   <p><strong>À retenir :</strong> connaître les risques, appliquer les consignes et signaler les dangers sont des éléments essentiels de la prévention.</p>
 </section>
 
+<section class="intro">
+  <h2>Quiz – Leçon 13 : La prévention et la gestion des risques dans les ERP</h2>
+
+  <p><strong>Question 1 :</strong> Que signifie ERP ?</p>
+  <label><input type="radio" name="q13_1" value="a"> Établissement recevant du public</label><br>
+  <label><input type="radio" name="q13_1" value="b"> Équipe régionale de protection</label><br>
+  <label><input type="radio" name="q13_1" value="c"> Espace réservé aux professionnels</label>
+
+  <p><strong>Question 2 :</strong> Lequel est un exemple d'ERP ?</p>
+  <label><input type="radio" name="q13_2" value="a"> Une maison privée</label><br>
+  <label><input type="radio" name="q13_2" value="b"> Un centre commercial</label><br>
+  <label><input type="radio" name="q13_2" value="c"> Un jardin privé</label>
+
+  <p><strong>Question 3 :</strong> Que faut-il faire si une sortie est encombrée ?</p>
+  <label><input type="radio" name="q13_3" value="a"> Ne rien faire</label><br>
+  <label><input type="radio" name="q13_3" value="b"> Déplacer les objets sans prévenir personne</label><br>
+  <label><input type="radio" name="q13_3" value="c"> Signaler le problème au responsable</label>
+
+  <p><strong>Question 4 :</strong> Pourquoi faut-il respecter les consignes de sécurité ?</p>
+  <label><input type="radio" name="q13_4" value="a"> Pour protéger les personnes et les biens</label><br>
+  <label><input type="radio" name="q13_4" value="b"> Pour gagner du temps uniquement</label><br>
+  <label><input type="radio" name="q13_4" value="c"> Pour éviter de communiquer</label>
+
+  <p><strong>Question 5 :</strong> Comment réagir face à une situation à risque ?</p>
+  <label><input type="radio" name="q13_5" value="a"> Paniquer</label><br>
+  <label><input type="radio" name="q13_5" value="b"> Garder son calme et suivre les procédures</label><br>
+  <label><input type="radio" name="q13_5" value="c"> Ignorer la situation</label>
+
+  <button type="button" onclick="corrigerQuiz13()">Valider mes réponses</button>
+  <p id="resultatQuiz13"></p>
+</section>
+
+<script>
+function corrigerQuiz13() {
+  const reponses = {
+    q13_1: "a",
+    q13_2: "b",
+    q13_3: "c",
+    q13_4: "a",
+    q13_5: "b"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatQuiz13").innerHTML =
+    "Votre résultat : " + score + "/5";
+
+  if (score >= 4) {
+    document.getElementById("resultatQuiz13").innerHTML +=
+      "<br>Bravo ! Très bon travail.";
+  } else {
+    document.getElementById("resultatQuiz13").innerHTML +=
+      "<br>Continuez à réviser pour progresser.";
+  }
+}
+</script>
+
 
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
