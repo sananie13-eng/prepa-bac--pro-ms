@@ -1006,6 +1006,64 @@ function corrigerQuizObservation() {
   <p><strong>À retenir :</strong> connaître les règles, appliquer les consignes et signaler toute difficulté sont des bases essentielles des métiers de la sécurité.</p>
 </section>
 
+<div class="quiz">
+  <h3>Quiz – Leçon 10 : Les règles de sécurité et les consignes professionnelles</h3>
+
+  <p>1. Pourquoi respecter les règles de sécurité ?</p>
+  <label><input type="radio" name="q10_1" value="a"> Pour protéger les personnes et les biens</label><br>
+  <label><input type="radio" name="q10_1" value="b"> Pour compliquer les missions</label><br>
+  <label><input type="radio" name="q10_1" value="c"> Pour éviter de travailler</label>
+
+  <p>2. Que sont les consignes professionnelles ?</p>
+  <label><input type="radio" name="q10_2" value="a"> Des conseils facultatifs</label><br>
+  <label><input type="radio" name="q10_2" value="b"> Des instructions à appliquer</label><br>
+  <label><input type="radio" name="q10_2" value="c"> Des opinions personnelles</label>
+
+  <p>3. Que faire si une consigne n'est pas comprise ?</p>
+  <label><input type="radio" name="q10_3" value="a"> L'ignorer</label><br>
+  <label><input type="radio" name="q10_3" value="b"> Improviser</label><br>
+  <label><input type="radio" name="q10_3" value="c"> Demander des explications</label>
+
+  <p>4. Que faire face à une difficulté ?</p>
+  <label><input type="radio" name="q10_4" value="a"> Garder son calme et prévenir le responsable</label><br>
+  <label><input type="radio" name="q10_4" value="b"> Cacher le problème</label><br>
+  <label><input type="radio" name="q10_4" value="c"> Abandonner les consignes</label>
+
+  <p>5. Quel comportement est professionnel ?</p>
+  <label><input type="radio" name="q10_5" value="a"> Agir sans réfléchir</label><br>
+  <label><input type="radio" name="q10_5" value="b"> Respecter les règles avec rigueur</label><br>
+  <label><input type="radio" name="q10_5" value="c"> Ignorer les procédures</label>
+
+  <button type="button" onclick="corrigerQuiz10()">Valider mes réponses</button>
+  <p id="resultatQuiz10"></p>
+</div>
+
+<script>
+function corrigerQuiz10() {
+  const reponses = {
+    q10_1: "a",
+    q10_2: "b",
+    q10_3: "c",
+    q10_4: "a",
+    q10_5: "b"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatQuiz10").textContent =
+    "Votre résultat : " + score + " / 5";
+}
+</script>
+
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
     <p>Une bonne communication repose sur l'écoute, le respect, la clarté et la maîtrise de soi.</p>
