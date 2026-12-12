@@ -113,11 +113,25 @@ Les données présentées sont une démonstration. Le suivi réel sera disponibl
 </article>
 
 
+
 <article class="card">
-<h3 id="exercises">📝 Ajouter un exercice</h3>
-<p id="exercisesText">Proposez des exercices et des activités pédagogiques.</p>
-<p id="optional2">Contribution facultative.</p>
+  <h3 id="exercises">📝 Ajouter un exercice</h3>
+  <p id="exercisesText">Proposez des exercices et des activités pédagogiques.</p>
+  <p id="optional2">Contribution facultative.</p>
+
+  <form onsubmit="event.preventDefault(); alert('Votre proposition est prête. Elle doit être transmise à l’administrateur pour validation.');">
+    <label for="exerciseTitle"><strong>Titre de l'exercice :</strong></label>
+    <input type="text" id="exerciseTitle" required style="width:100%;padding:10px;margin:8px 0;">
+
+    <label for="exerciseContent"><strong>Description de l'exercice :</strong></label>
+    <textarea id="exerciseContent" rows="6" required style="width:100%;padding:10px;margin:8px 0;"></textarea>
+
+    <button type="submit">Soumettre la proposition</button>
+  </form>
+
+  <p><small>La proposition devra être validée par l'administrateur avant publication. Ce formulaire de démonstration ne sauvegarde pas encore les données.</small></p>
 </article>
+
 
 <article class="card">
 <h3 id="approval">🔐 Validation des contenus</h3>
