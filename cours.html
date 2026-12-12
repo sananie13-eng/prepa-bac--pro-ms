@@ -1463,6 +1463,71 @@ function corrigerQuiz14() {
 </section>
 
 
+<section class="intro">
+  <h2>Quiz – Leçon 15 : L'organisation des secours</h2>
+
+  <p><strong>Question 1 :</strong> Quel service intervient notamment lors d'un incendie ?</p>
+  <label><input type="radio" name="q15_1" value="a"> Le SAMU</label><br>
+  <label><input type="radio" name="q15_1" value="b"> Les sapeurs-pompiers</label><br>
+  <label><input type="radio" name="q15_1" value="c"> La mairie</label>
+
+  <p><strong>Question 2 :</strong> Quel est le numéro du SAMU en France ?</p>
+  <label><input type="radio" name="q15_2" value="a"> 15</label><br>
+  <label><input type="radio" name="q15_2" value="b"> 17</label><br>
+  <label><input type="radio" name="q15_2" value="c"> 18</label>
+
+  <p><strong>Question 3 :</strong> Quelle information faut-il communiquer lors d'un appel d'urgence ?</p>
+  <label><input type="radio" name="q15_3" value="a"> Son opinion personnelle uniquement</label><br>
+  <label><input type="radio" name="q15_3" value="b"> Des informations inventées</label><br>
+  <label><input type="radio" name="q15_3" value="c"> Le lieu et la nature de l'événement</label>
+
+  <p><strong>Question 4 :</strong> Quel est le rôle du professionnel de la sécurité face à une urgence ?</p>
+  <label><input type="radio" name="q15_4" value="a"> Remplacer les services de secours</label><br>
+  <label><input type="radio" name="q15_4" value="b"> Respecter les procédures et transmettre les informations utiles</label><br>
+  <label><input type="radio" name="q15_4" value="c"> Ignorer les consignes</label>
+
+  <p><strong>Question 5 :</strong> À quoi sert le numéro 112 en France ?</p>
+  <label><input type="radio" name="q15_5" value="a"> À contacter uniquement la police</label><br>
+  <label><input type="radio" name="q15_5" value="b"> À demander des renseignements administratifs</label><br>
+  <label><input type="radio" name="q15_5" value="c"> À joindre les services d'urgence européens</label>
+
+  <button type="button" onclick="corrigerQuiz15()">Valider mes réponses</button>
+  <p id="resultatQuiz15"></p>
+</section>
+
+<script>
+function corrigerQuiz15() {
+  const reponses = {
+    q15_1: "b",
+    q15_2: "a",
+    q15_3: "c",
+    q15_4: "b",
+    q15_5: "c"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  const resultat = document.getElementById("resultatQuiz15");
+  resultat.innerHTML = "Votre résultat : " + score + "/5";
+
+  if (score >= 4) {
+    resultat.innerHTML += "<br>Bravo ! Très bon travail.";
+  } else {
+    resultat.innerHTML += "<br>Continuez à réviser pour progresser.";
+  }
+}
+</script>
+
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
     <p>Une bonne communication repose sur l'écoute, le respect, la clarté et la maîtrise de soi.</p>
