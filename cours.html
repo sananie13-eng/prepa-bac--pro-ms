@@ -920,6 +920,65 @@ function verifierQuizEquipe() {
   <p><strong>À retenir :</strong> observer avec attention, analyser avec prudence et transmettre les faits avec précision.</p>
 </section>
 
+<div class="quiz">
+  <h3>Quiz – Leçon 9 : L'observation et la vigilance professionnelle</h3>
+
+  <p>1. Pourquoi l'observation est-elle importante ?</p>
+  <label><input type="radio" name="o1" value="a"> Pour mieux comprendre une situation</label><br>
+  <label><input type="radio" name="o1" value="b"> Pour juger les personnes</label><br>
+  <label><input type="radio" name="o1" value="c"> Pour ignorer l'environnement</label>
+
+  <p>2. Que faut-il faire face à une situation inhabituelle ?</p>
+  <label><input type="radio" name="o2" value="a"> Observer avec calme et discernement</label><br>
+  <label><input type="radio" name="o2" value="b"> Répandre une rumeur</label><br>
+  <label><input type="radio" name="o2" value="c"> Tirer immédiatement des conclusions</label>
+
+  <p>3. Que permet la vigilance ?</p>
+  <label><input type="radio" name="o3" value="a"> Éviter toutes les consignes</label><br>
+  <label><input type="radio" name="o3" value="b"> Ignorer les dangers</label><br>
+  <label><input type="radio" name="o3" value="c"> Repérer les risques potentiels</label>
+
+  <p>4. Comment transmettre une information ?</p>
+  <label><input type="radio" name="o4" value="a"> En ajoutant des suppositions</label><br>
+  <label><input type="radio" name="o4" value="b"> En décrivant les faits avec précision</label><br>
+  <label><input type="radio" name="o4" value="c"> En exagérant la situation</label>
+
+  <p>5. Que doit respecter l'observation professionnelle ?</p>
+  <label><input type="radio" name="o5" value="a"> Les préjugés</label><br>
+  <label><input type="radio" name="o5" value="b"> Les apparences uniquement</label><br>
+  <label><input type="radio" name="o5" value="c"> La dignité et la vie privée</label>
+
+  <button type="button" onclick="corrigerQuizObservation()">Valider mes réponses</button>
+  <p id="resultatObservation"></p>
+</div>
+
+<script>
+function corrigerQuizObservation() {
+  const reponses = {
+    o1: "a",
+    o2: "a",
+    o3: "c",
+    o4: "b",
+    o5: "c"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatObservation").textContent =
+    "Votre résultat : " + score + " / 5";
+}
+</script>
+
 
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
