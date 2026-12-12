@@ -1090,6 +1090,63 @@ function corrigerQuiz10() {
   <p><strong>À retenir :</strong> rester calme, écouter, communiquer avec respect et demander de l'aide sont des compétences essentielles.</p>
 </section>
 
+<div class="quiz">
+  <h3>Quiz – Leçon 11 : La gestion des conflits et des situations difficiles</h3>
+
+  <p>1. Qu'est-ce qu'un conflit ?</p>
+  <label><input type="radio" name="q11_1" value="a"> Une situation de désaccord</label><br>
+  <label><input type="radio" name="q11_1" value="b"> Une activité sportive</label><br>
+  <label><input type="radio" name="q11_1" value="c"> Une réunion obligatoire</label>
+
+  <p>2. Comment réagir face à une situation difficile ?</p>
+  <label><input type="radio" name="q11_2" value="a"> Crier pour se faire entendre</label><br>
+  <label><input type="radio" name="q11_2" value="b"> Rester calme et contrôler ses émotions</label><br>
+  <label><input type="radio" name="q11_2" value="c"> Réagir impulsivement</label>
+
+  <p>3. Quelle attitude favorise une bonne communication ?</p>
+  <label><input type="radio" name="q11_3" value="a"> Interrompre les autres</label><br>
+  <label><input type="radio" name="q11_3" value="b"> Se moquer des personnes</label><br>
+  <label><input type="radio" name="q11_3" value="c"> Écouter et parler avec respect</label>
+
+  <p>4. Comment éviter d'aggraver un conflit ?</p>
+  <label><input type="radio" name="q11_4" value="a"> Utiliser une communication adaptée</label><br>
+  <label><input type="radio" name="q11_4" value="b"> Provoquer les personnes</label><br>
+  <label><input type="radio" name="q11_4" value="c"> Ignorer les procédures</label>
+
+  <p>5. Que faire si une situation dépasse ses compétences ?</p>
+  <label><input type="radio" name="q11_5" value="a"> Tout gérer seul</label><br>
+  <label><input type="radio" name="q11_5" value="b"> Demander de l'aide à la personne responsable</label><br>
+  <label><input type="radio" name="q11_5" value="c"> Quitter son poste sans prévenir</label>
+
+  <button type="button" onclick="corrigerQuiz11()">Valider mes réponses</button>
+  <p id="resultatQuiz11"></p>
+</div>
+
+<script>
+function corrigerQuiz11() {
+  const reponses = {
+    q11_1: "a",
+    q11_2: "b",
+    q11_3: "c",
+    q11_4: "a",
+    q11_5: "b"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatQuiz11").textContent =
+    "Votre résultat : " + score + " / 5";
+}
+</script>
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
     <p>Une bonne communication repose sur l'écoute, le respect, la clarté et la maîtrise de soi.</p>
