@@ -798,6 +798,69 @@ function verifierQuizCommunication() {
   <p><strong>À retenir :</strong> une équipe efficace repose sur la confiance, la communication, la coopération et le respect des règles.</p>
 </section>
 
+<div class="card">
+  <h3>Quiz – Le travail en équipe et la discipline professionnelle</h3>
+
+  <form id="quizEquipe">
+    <p><strong>1. Pourquoi le travail en équipe est-il important ?</strong></p>
+    <label><input type="radio" name="e1" value="a"> Pour éviter de partager les informations.</label><br>
+    <label><input type="radio" name="e1" value="b"> Pour coopérer et atteindre un objectif commun.</label><br>
+    <label><input type="radio" name="e1" value="c"> Pour travailler chacun de son côté.</label>
+
+    <p><strong>2. Que signifie coopérer ?</strong></p>
+    <label><input type="radio" name="e2" value="a"> Travailler ensemble.</label><br>
+    <label><input type="radio" name="e2" value="b"> Refuser toute aide.</label><br>
+    <label><input type="radio" name="e2" value="c"> Ignorer les autres membres de l'équipe.</label>
+
+    <p><strong>3. Que faut-il faire si une consigne n'est pas comprise ?</strong></p>
+    <label><input type="radio" name="e3" value="a"> Faire semblant de comprendre.</label><br>
+    <label><input type="radio" name="e3" value="b"> Ignorer la consigne.</label><br>
+    <label><input type="radio" name="e3" value="c"> Demander des précisions.</label>
+
+    <p><strong>4. La discipline professionnelle repose notamment sur :</strong></p>
+    <label><input type="radio" name="e4" value="a"> Le manque de ponctualité.</label><br>
+    <label><input type="radio" name="e4" value="b"> Le respect des règles et le sérieux.</label><br>
+    <label><input type="radio" name="e4" value="c"> Le refus des responsabilités.</label>
+
+    <p><strong>5. Comment gérer un désaccord dans une équipe ?</strong></p>
+    <label><input type="radio" name="e5" value="a"> Privilégier le dialogue et écouter les autres.</label><br>
+    <label><input type="radio" name="e5" value="b"> Créer davantage de tensions.</label><br>
+    <label><input type="radio" name="e5" value="c"> Refuser toute discussion.</label>
+
+    <br>
+    <button type="button" onclick="verifierQuizEquipe()">Valider mes réponses</button>
+  </form>
+
+  <p id="resultatEquipe"></p>
+</div>
+
+<script>
+function verifierQuizEquipe() {
+  const reponses = {
+    e1: "b",
+    e2: "a",
+    e3: "c",
+    e4: "b",
+    e5: "a"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatEquipe").textContent =
+    "Votre résultat : " + score + "/5";
+}
+</script>
+
 
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
