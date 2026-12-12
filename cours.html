@@ -1173,6 +1173,64 @@ function corrigerQuiz11() {
 
   <p><strong>À retenir :</strong> accueillir, écouter, informer et orienter avec respect sont des compétences essentielles dans les métiers de la sécurité.</p>
 </section>
+<div class="quiz">
+  <h3>Quiz – Leçon 12 : L'accueil, l'orientation et l'information du public</h3>
+
+  <p>1. Comment accueillir une personne ?</p>
+  <label><input type="radio" name="q12_1" value="a"> Avec politesse et respect</label><br>
+  <label><input type="radio" name="q12_1" value="b"> Avec agressivité</label><br>
+  <label><input type="radio" name="q12_1" value="c"> Sans lui parler</label>
+
+  <p>2. Quelle attitude est professionnelle ?</p>
+  <label><input type="radio" name="q12_2" value="a"> Ignorer les demandes</label><br>
+  <label><input type="radio" name="q12_2" value="b"> Écouter attentivement</label><br>
+  <label><input type="radio" name="q12_2" value="c"> Se moquer des personnes</label>
+
+  <p>3. Que faire si l'on ne connaît pas une réponse ?</p>
+  <label><input type="radio" name="q12_3" value="a"> Inventer une réponse</label><br>
+  <label><input type="radio" name="q12_3" value="b"> Donner une information incertaine</label><br>
+  <label><input type="radio" name="q12_3" value="c"> Demander conseil à une personne compétente</label>
+
+  <p>4. Pourquoi orienter le public ?</p>
+  <label><input type="radio" name="q12_4" value="a"> Pour aider les personnes à trouver le bon service</label><br>
+  <label><input type="radio" name="q12_4" value="b"> Pour éviter toutes les demandes</label><br>
+  <label><input type="radio" name="q12_4" value="c"> Pour compliquer les démarches</label>
+
+  <p>5. Que signifie respecter la confidentialité ?</p>
+  <label><input type="radio" name="q12_5" value="a"> Partager toutes les informations</label><br>
+  <label><input type="radio" name="q12_5" value="b"> Protéger les informations personnelles</label><br>
+  <label><input type="radio" name="q12_5" value="c"> Publier les informations sur Internet</label>
+
+  <button type="button" onclick="corrigerQuiz12()">Valider mes réponses</button>
+  <p id="resultatQuiz12"></p>
+</div>
+
+<script>
+function corrigerQuiz12() {
+  const reponses = {
+    q12_1: "a",
+    q12_2: "b",
+    q12_3: "c",
+    q12_4: "a",
+    q12_5: "b"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatQuiz12").textContent =
+    "Votre résultat : " + score + " / 5";
+}
+</script>
+
 
   <section id="communication" class="intro">
     <h2>💬 Communication</h2>
