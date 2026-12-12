@@ -599,6 +599,69 @@ document.getElementById("quizPrevention").addEventListener("submit", function(ev
       : "Continue à apprendre et réessaie !");
 });
 </script>
+<div class="card">
+  <h3>Quiz – L'observation et la vigilance professionnelle</h3>
+
+  <form id="quizObservation">
+    <p><strong>1. Pourquoi observer son environnement ?</strong></p>
+    <label><input type="radio" name="o1" value="a"> Pour ignorer les situations inhabituelles.</label><br>
+    <label><input type="radio" name="o1" value="b"> Pour mieux comprendre une situation et repérer les risques.</label><br>
+    <label><input type="radio" name="o1" value="c"> Pour juger les personnes.</label>
+
+    <p><strong>2. Comment réagir face à une situation inhabituelle ?</strong></p>
+    <label><input type="radio" name="o2" value="a"> Garder son calme et observer avec discernement.</label><br>
+    <label><input type="radio" name="o2" value="b"> Tirer immédiatement des conclusions.</label><br>
+    <label><input type="radio" name="o2" value="c"> Répandre des rumeurs.</label>
+
+    <p><strong>3. Que signifie transmettre les faits objectivement ?</strong></p>
+    <label><input type="radio" name="o3" value="a"> Ajouter ses suppositions.</label><br>
+    <label><input type="radio" name="o3" value="b"> Exagérer la situation.</label><br>
+    <label><input type="radio" name="o3" value="c"> Donner des informations précises sans inventer.</label>
+
+    <p><strong>4. À qui faut-il transmettre les informations utiles ?</strong></p>
+    <label><input type="radio" name="o4" value="a"> À tout le monde sur Internet.</label><br>
+    <label><input type="radio" name="o4" value="b"> À la personne responsable selon les consignes.</label><br>
+    <label><input type="radio" name="o4" value="c"> À des personnes non concernées.</label>
+
+    <p><strong>5. Que doit respecter un professionnel lorsqu'il observe ?</strong></p>
+    <label><input type="radio" name="o5" value="a"> Les préjugés.</label><br>
+    <label><input type="radio" name="o5" value="b"> Les rumeurs.</label><br>
+    <label><input type="radio" name="o5" value="c"> La dignité et la vie privée des personnes.</label>
+
+    <br>
+    <button type="button" onclick="verifierQuizObservation()">Valider mes réponses</button>
+  </form>
+
+  <p id="resultatObservation"></p>
+</div>
+
+<script>
+function verifierQuizObservation() {
+  const reponses = {
+    o1: "b",
+    o2: "a",
+    o3: "c",
+    o4: "b",
+    o5: "c"
+  };
+
+  let score = 0;
+
+  for (let question in reponses) {
+    const choix = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (choix && choix.value === reponses[question]) {
+      score++;
+    }
+  }
+
+  document.getElementById("resultatObservation").textContent =
+    "Votre résultat : " + score + "/5";
+}
+</script>
+
   <section id="prevention" class="intro">
     <h2>🛡️ Prévention et sécurité</h2>
     <p>La prévention consiste à repérer les risques et à mettre en place des mesures pour protéger les personnes et les biens.</p>
